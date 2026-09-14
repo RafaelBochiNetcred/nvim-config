@@ -44,7 +44,10 @@ require('lazy').setup({
     { import = 'plugins.languages.python' },
     { import = 'plugins.languages.tailwind' },
     { import = 'plugins.languages.typescript' },
-    { import = 'plugins.languages.vue' },
+    -- This is a React/Vite workspace. The Vue module unconditionally enables
+    -- ts_ls, which conflicts with the vtsls server configured for JS/TS.
+    -- Re-enable it only when working on a Vue project.
+    -- { import = 'plugins.languages.vue' },
     { import = 'plugins.languages.django' },
     { import = 'plugins.linting.core' },
     { import = 'plugins.test.core' },

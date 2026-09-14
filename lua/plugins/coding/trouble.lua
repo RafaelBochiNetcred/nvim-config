@@ -11,8 +11,8 @@ return {
       },
       {
         '<leader>cd',
-        '<cmd>Trouble diagnostics toggle filter.buf=0<cr>',
-        desc = 'Buffer Diagnostics (Trouble)',
+        vim.diagnostic.open_float,
+        desc = 'Buffer Diagnostics',
       },
       {
         '<leader>cs',

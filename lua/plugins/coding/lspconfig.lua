@@ -225,6 +225,35 @@ return {
             vim.notify('ESLint LSP attached', vim.log.levels.INFO)
           end,
         },
+        vtsls = {
+          filetypes = {
+            'javascript',
+            'javascriptreact',
+            'typescript',
+            'typescriptreact',
+          },
+          settings = {
+            vtsls = {
+              autoUseWorkspaceTsdk = true,
+              enableMoveToFileCodeAction = true,
+              experimental = {
+                completion = { enableServerSideFuzzyMatch = true },
+              },
+            },
+            typescript = {
+              suggest = { completeFunctionCalls = true },
+              updateImportsOnFileMove = { enabled = 'always' },
+              inlayHints = {
+                enumMemberValues = { enabled = true },
+                functionLikeReturnTypes = { enabled = true },
+                parameterNames = { enabled = 'literals' },
+                parameterTypes = { enabled = true },
+                propertyDeclarationTypes = { enabled = true },
+                variableTypes = { enabled = false },
+              },
+            },
+          },
+        },
         lua_ls = {
           -- cmd = { ... },
           -- filetypes = { ... },
@@ -279,6 +308,12 @@ return {
       require('mason-tool-installer').setup {
         ensure_installed = ensure_installed,
       }
+
+      -- mason-lspconfig 2.x uses Neovim's native `vim.lsp.config` API and
+      -- no longer applies the old `handlers` table below. Register vtsls
+      -- before Mason enables it so its workspace TypeScript SDK is used for
+      -- both the legacy root app and the independent v2 Vite app.
+      vim.lsp.config('vtsls', servers.vtsls)
 
       require('mason-lspconfig').setup {
         ensure_installed = {

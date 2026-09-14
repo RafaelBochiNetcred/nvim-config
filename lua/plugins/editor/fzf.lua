@@ -71,7 +71,7 @@ return {
         fd_opts = '--color=never --type f --hidden --follow',
       },
       grep = {
-        rg_opts = '--column --line-number --hidden',
+        rg_opts = '--column --line-number --hidden --glob "!node_modules/**" --glob "!dist/**"',
       },
     },
     keys = {
@@ -113,7 +113,15 @@ return {
         '<cmd>FzfLua diagnostics_workspace<cr>',
         desc = 'Workspace Diagnostics',
       },
-      { '<leader>sg', '<cmd>FzfLua live_grep_native<cr>', desc = 'Grep' },
+      {
+        '<leader>sg',
+        function()
+          require('fzf-lua').live_grep_native {
+            rg_opts = '--column --line-number --hidden --glob "!node_modules/**" --glob "!dist/**"',
+          }
+        end,
+        desc = 'Grep',
+      },
       { '<leader>sh', '<cmd>FzfLua help_tags<cr>', desc = 'Help Pages' },
       { '<leader>sH', '<cmd>FzfLua highlights<cr>', desc = 'Highlight Groups' },
       { '<leader>sj', '<cmd>FzfLua jumps<cr>', desc = 'Jumplist' },
